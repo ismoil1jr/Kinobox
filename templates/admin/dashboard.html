@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Cinema World{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage users, subscriptions, and messages</p>
+    </div>
+
+    <div class="admin-sections">
+        <section class="admin-section">
+            <h2>User Management</h2>
+            <div class="users-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Full Name</th>
+                            <th>Current Subscription</th>
+                            <th>Expires</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user[1] }}</td>
+                            <td>{{ user[2] }}</td>
+                            <td>{{ user[4] or 'Not set' }}</td>
+                            <td>
+                                <span class="subscription-badge {{ user[7] or 'none' }}">
+                                    {{ user[7].title() if user[7] and user[7] != 'none' else 'None' }}
+                                </span>
+                            </td>
+                            <td>{{ user[8] or 'N/A' }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('assign_subscription') }}" class="inline-form">
+                                    <input type="hidden" name="user_id" value="{{ user[0] }}">
+                                    <select name="subscription_type" required>
+                                        <option value="">Select Plan</option>
+                                        <option value="lite">Lite (15,000 сом)</option>
+                                        <option value="pro">Pro (20,000 сом)</option>
+                                        <option value="premium">Premium (25,000 сом)</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Assign</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Pending Messages</h2>
+            <div class="messages-list">
+                {% for message in messages %}
+                <div class="message-card">
+                    <div class="message-header">
+                        <span class="message-from">From: {{ message[5] }}</span>
+                        <span class="message-date">{{ message[4] }}</span>
+                    </div>
+                    <div class="message-subject">
+                        <strong>{{ message[2] }}</strong>
+                    </div>
+                    <div class="message-content">
+                        {{ message[3] }}
+                    </div>
+                    <div class="message-actions">
+                        <button class="btn btn-sm btn-primary">Reply</button>
+                        <button class="btn btn-sm btn-secondary">Mark as Read</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Watch {{ movie[1] }} - Cinema World{% endblock %}
+
+{% block content %}
+<div class="watch-container">
+    <div class="video-player">
+        <video controls width="100%" height="500">
+            <source src="/static/videos/{{ movie[8] }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <div class="watch-info">
+        <h1>{{ movie[1] }}</h1>
+        <div class="watch-meta">
+            <span class="movie-year">{{ movie[4] }}</span>
+            <span class="movie-genre">{{ movie[3] }}</span>
+            <span class="movie-rating">
+                <i class="fas fa-star"></i>
+                {{ movie[5] }}
+            </span>
+        </div>
+        <p class="movie-description">{{ movie[2] }}</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Subscription - Cinema World{% endblock %}
+
+{% block content %}
+<div class="subscription-container">
+    <div class="subscription-header">
+        <h1>Subscription Plans</h1>
+        <p>Choose the perfect plan for your entertainment needs</p>
+    </div>
+
+    {% if user.subscription_type != 'none' and user.has_active_subscription %}
+    <div class="current-subscription">
+        <h3>Current Subscription</h3>
+        <div class="current-plan">
+            <div class="plan-info">
+                <span class="plan-name">{{ user.get_subscription_display_name }}</span>
+                <span class="plan-expires">Expires: {{ user.subscription_expires|date:"F j, Y" }}</span>
+            </div>
+            <div class="plan-status active">
+                <i class="fas fa-check-circle"></i>
+                Active
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="pricing-plans">
+        <div class="plan-card">
+            <div class="plan-header">
+                <h3>Lite</h3>
+                <div class="plan-price">
+                    <span class="price">15,000</span>
+                    <span class="currency">сом/month</span>
+                </div>
+            </div>
+            <div class="plan-features">
+                <ul>
+                    <li><i class="fas fa-check"></i> HD Quality</li>
+                    <li><i class="fas fa-check"></i> 1 Device</li>
+                    <li><i class="fas fa-check"></i> Limited Library</li>
+                    <li><i class="fas fa-check"></i> Basic Support</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="plan-card featured">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-header">
+                <h3>Pro</h3>
+                <div class="plan-price">
+                    <span class="price">20,000</span>
+                    <span class="currency">сом/month</span>
+                </div>
+            </div>
+            <div class="plan-features">
+                <ul>
+                    <li><i class="fas fa-check"></i> Full HD Quality</li>
+                    <li><i class="fas fa-check"></i> 3 Devices</li>
+                    <li><i class="fas fa-check"></i> Full Library</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                    <li><i class="fas fa-check"></i> Download for Offline</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-header">
+                <h3>Premium</h3>
+                <div class="plan-price">
+                    <span class="price">25,000</span>
+                    <span class="currency">сом/month</span>
+                </div>
+            </div>
+            <div class="plan-features">
+                <ul>
+                    <li><i class="fas fa-check"></i> 4K Ultra HD</li>
+                    <li><i class="fas fa-check"></i> 5 Devices</li>
+                    <li><i class="fas fa-check"></i> Full Library + Exclusives</li>
+                    <li><i class="fas fa-check"></i> 24/7 Premium Support</li>
+                    <li><i class="fas fa-check"></i> Download for Offline</li>
+                    <li><i class="fas fa-check"></i> Early Access to New Content</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="subscription-note">
+        <div class="note-content">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <h4>How to Get a Subscription</h4>
+                <p>To purchase a subscription, please contact our admin team. They will help you choose the right plan and activate your subscription.</p>
+                <a href="{% url 'cinema_app:contact_admin' %}" class="btn btn-primary">Contact Admin</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cinema World{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{% url 'cinema_app:home' %}">
+                    <i class="fas fa-film"></i>
+                    Cinema World
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="{% url 'cinema_app:home' %}" class="nav-link">Home</a>
+                <a href="{% url 'cinema_app:movie_list' %}" class="nav-link">Movies</a>
+                <a href="{% url 'cinema_app:series_list' %}" class="nav-link">TV Series</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'cinema_app:profile' %}" class="nav-link">Profile</a>
+                    <a href="{% url 'cinema_app:watchlist' %}" class="nav-link">Watchlist</a>
+                    <a href="{% url 'cinema_app:subscription' %}" class="nav-link">Subscription</a>
+                    {% if user.is_staff %}
+                        <a href="/admin/" class="nav-link admin-link">Admin</a>
+                    {% endif %}
+                    <a href="{% url 'auth:logout' %}" class="nav-link">Logout</a>
+                {% else %}
+                    <a href="{% url 'auth:login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'auth:register' %}" class="nav-link">Register</a>
+                {% endif %}
+            </div>
+            <div class="nav-search">
+                <form method="GET" action="{% url 'cinema_app:search' %}" class="search-form">
+                    <input type="text" name="q" placeholder="Search movies..." class="search-input">
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message flash-{{ message.tags }}">
+                        {{ message }}
+                        <button onclick="this.parentElement.remove()">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cinema World</h3>
+                <p>Your ultimate destination for movies and TV series</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'cinema_app:home' %}">Home</a></li>
+                    <li><a href="{% url 'cinema_app:movie_list' %}">Movies</a></li>
+                    <li><a href="{% url 'cinema_app:series_list' %}">TV Series</a></li>
+                    <li><a href="{% url 'cinema_app:subscription' %}">Subscription</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="{% url 'cinema_app:contact_admin' %}">Contact Us</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Cinema World. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

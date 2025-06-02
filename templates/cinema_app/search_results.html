@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results - Cinema World{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Search Results for "{{ query }}"</h1>
+    </div>
+</div>
+
+<section class="search-results-section">
+    <div class="container">
+        {% if movies %}
+            <div class="search-stats">
+                <p>Found {{ movies|length }} results for "{{ query }}"</p>
+            </div>
+            <div class="movies-grid">
+                {% for movie in movies %}
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        {% if movie.poster %}
+                            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                        {% else %}
+                            <img src="{% static 'images/placeholder.jpg' %}" alt="{{ movie.title }}">
+                        {% endif %}
+                        <div class="movie-overlay">
+                            <div class="movie-info">
+                                <h3>{{ movie.title }}</h3>
+                                <p class="movie-rating">
+                                    <i class="fas fa-star"></i>
+                                    {{ movie.rating }}
+                                </p>
+                                <p class="movie-year">{{ movie.year }}</p>
+                                <p class="movie-genre">{{ movie.get_genres_display }}</p>
+                                {% if movie.content_type == 'series' %}
+                                    <span class="series-badge">TV Series</span>
+                                {% endif %}
+                                <div class="movie-actions">
+                                    <a href="{% url 'cinema_app:movie_detail' movie.pk %}" class="btn btn-sm">Details</a>
+                                    {% if user.is_authenticated %}
+                                        <a href="{% url 'cinema_app:watch_movie' movie.pk %}" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-play"></i> Watch
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if is_paginated %}
+            <div class="pagination">
+                <span class="step-links">
+                    {% if page_obj.has_previous %}
+                        <a href="?q={{ query }}&page=1">&laquo; first</a>
+                        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">previous</a>
+                    {% endif %}
+            
+                    <span class="current">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+            
+                    {% if page_obj.has_next %}
+                        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}">next</a>
+                        <a href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+            </div>
+            {% endif %}
+        {% else %}
+            <div class="no-results">
+                <div class="no-results-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h2>No results found</h2>
+                <p>We couldn't find any movies or series matching "{{ query }}"</p>
+                <div class="no-results-actions">
+                    <a href="{% url 'cinema_app:home' %}" class="btn btn-primary">Back to Home</a>
+                    <a href="{% url 'cinema_app:movie_list' %}" class="btn btn-secondary">Browse All Movies</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

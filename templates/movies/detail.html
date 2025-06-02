@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie[1] }} - Cinema World{% endblock %}
+
+{% block content %}
+<div class="movie-detail-container">
+    <div class="movie-hero">
+        <div class="movie-backdrop">
+            <img src="/static/images/{{ movie[6] }}" alt="{{ movie[1] }}" onerror="this.src='/static/images/placeholder.jpg'">
+        </div>
+        <div class="movie-hero-content">
+            <div class="movie-poster-large">
+                <img src="/static/images/{{ movie[6] }}" alt="{{ movie[1] }}" onerror="this.src='/static/images/placeholder.jpg'">
+            </div>
+            <div class="movie-info-large">
+                <h1 class="movie-title">{{ movie[1] }}</h1>
+                <div class="movie-meta">
+                    <span class="movie-year">{{ movie[4] }}</span>
+                    <span class="movie-duration">{{ movie[6] }} min</span>
+                    <span class="movie-genre">{{ movie[3] }}</span>
+                    {% if movie[9] %}
+                        <span class="series-badge">TV Series</span>
+                    {% endif %}
+                </div>
+                <div class="movie-rating-large">
+                    <i class="fas fa-star"></i>
+                    <span>{{ movie[5] }}/10</span>
+                </div>
+                <p class="movie-description">{{ movie[2] }}</p>
+                <div class="movie-actions-large">
+                    {% if session.user_id %}
+                        <a href="{{ url_for('watch_movie', movie_id=movie[0]) }}" class="btn btn-primary btn-large">
+                            <i class="fas fa-play"></i> Watch Now
+                        </a>
+                        <button class="btn btn-secondary btn-large">
+                            <i class="fas fa-plus"></i> Add to Watchlist
+                        </button>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-large">
+                            Sign in to Watch
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

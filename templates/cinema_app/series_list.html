@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TV Series - Cinema World{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">TV Series</h1>
+    </div>
+</div>
+
+<section class="series-section">
+    <div class="container">
+        <div class="filter-container">
+            <div class="genre-filter">
+                <h3>Filter by Genre</h3>
+                <div class="genre-buttons">
+                    <a href="{% url 'cinema_app:series_list' %}" class="genre-btn {% if not selected_genre %}active{% endif %}">All</a>
+                    {% for genre in genres %}
+                        <a href="{% url 'cinema_app:series_list' %}?genre={{ genre.name }}" class="genre-btn {% if selected_genre == genre.name %}active{% endif %}">{{ genre.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if series %}
+            <div class="movies-grid">
+                {% for show in series %}
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        {% if show.poster %}
+                            <img src="{{ show.poster.url }}" alt="{{ show.title }}">
+                        {% else %}
+                            <img src="{% static 'images/placeholder.jpg' %}" alt="{{ show.title }}">
+                        {% endif %}
+                        <div class="movie-overlay">
+                            <div class="movie-info">
+                                <h3>{{ show.title }}</h3>
+                                <p class="movie-rating">
+                                    <i class="fas fa-star"></i>
+                                    {{ show.rating }}
+                                </p>
+                                <p class="movie-year">{{ show.year }}</p>
+                                <p class="movie-genre">{{ show.get_genres_display }}</p>
+                                <span class="series-badge">TV Series</span>
+                                <div class="movie-actions">
+                                    <a href="{% url 'cinema_app:movie_detail' show.pk %}" class="btn btn-sm">Details</a>
+                                    {% if user.is_authenticated %}
+                                        <a href="{% url 'cinema_app:watch_movie' show.pk %}" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-play"></i> Watch
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if is_paginated %}
+            <div class="pagination">
+                <span class="step-links">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page=1">&laquo; first</a>
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page={{ page_obj.previous_page_number }}">previous</a>
+                    {% endif %}
+            
+                    <span class="current">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+            
+                    {% if page_obj.has_next %}
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page={{ page_obj.next_page_number }}">next</a>
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+            </div>
+            {% endif %}
+        {% else %}
+            <div class="no-results">
+                <div class="no-results-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <h2>No TV series found</h2>
+                <p>We couldn't find any TV series{% if selected_genre %} in the {{ selected_genre }} genre{% endif %}</p>
+                <div class="no-results-actions">
+                    <a href="{% url 'cinema_app:series_list' %}" class="btn btn-primary">View All Series</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

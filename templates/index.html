@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Cinema World - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome to Cinema World</h1>
+        <p class="hero-subtitle">Discover thousands of movies and TV series</p>
+        {% if not session.user_id %}
+            <div class="hero-buttons">
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Sign In</a>
+            </div>
+        {% endif %}
+    </div>
+    <div class="hero-background"></div>
+</div>
+
+<section class="featured-section">
+    <div class="container">
+        <h2 class="section-title">Featured Movies & Series</h2>
+        <div class="movies-grid">
+            {% for movie in featured_movies %}
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="/static/images/{{ movie[6] }}" alt="{{ movie[1] }}" onerror="this.src='/static/images/placeholder.jpg'">
+                    <div class="movie-overlay">
+                        <div class="movie-info">
+                            <h3>{{ movie[1] }}</h3>
+                            <p class="movie-rating">
+                                <i class="fas fa-star"></i>
+                                {{ movie[5] }}
+                            </p>
+                            <p class="movie-year">{{ movie[4] }}</p>
+                            <div class="movie-actions">
+                                <a href="{{ url_for('movie_detail', movie_id=movie[0]) }}" class="btn btn-sm">Details</a>
+                                {% if session.user_id %}
+                                    <a href="{{ url_for('watch_movie', movie_id=movie[0]) }}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-play"></i> Watch
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="all-movies-section">
+    <div class="container">
+        <h2 class="section-title">All Movies & Series</h2>
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterMovies('all')">All</button>
+            <button class="filter-btn" onclick="filterMovies('movies')">Movies</button>
+            <button class="filter-btn" onclick="filterMovies('series')">TV Series</button>
+        </div>
+        <div class="movies-grid" id="all-movies">
+            {% for movie in all_movies %}
+            <div class="movie-card" data-type="{% if movie[9] %}series{% else %}movies{% endif %}">
+                <div class="movie-poster">
+                    <img src="/static/images/{{ movie[6] }}" alt="{{ movie[1] }}" onerror="this.src='/static/images/placeholder.jpg'">
+                    <div class="movie-overlay">
+                        <div class="movie-info">
+                            <h3>{{ movie[1] }}</h3>
+                            <p class="movie-genre">{{ movie[3] }}</p>
+                            <p class="movie-rating">
+                                <i class="fas fa-star"></i>
+                                {{ movie[5] }}
+                            </p>
+                            <p class="movie-year">{{ movie[4] }}</p>
+                            {% if movie[9] %}
+                                <span class="series-badge">TV Series</span>
+                            {% endif %}
+                            <div class="movie-actions">
+                                <a href="{{ url_for('movie_detail', movie_id=movie[0]) }}" class="btn btn-sm">Details</a>
+                                {% if session.user_id %}
+                                    <a href="{{ url_for('watch_movie', movie_id=movie[0]) }}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-play"></i> Watch
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

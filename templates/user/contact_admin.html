@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Admin - Cinema World{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2>Contact Admin</h2>
+        <p>Send a message to our admin team for subscription requests or support</p>
+    </div>
+    
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="subscription_request">Subscription Request</option>
+                <option value="technical_support">Technical Support</option>
+                <option value="billing_inquiry">Billing Inquiry</option>
+                <option value="content_request">Content Request</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Please describe your request or issue in detail..." required></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <a href="{{ url_for('profile') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

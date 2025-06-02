@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - Cinema World{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="Avatar">
+            {% else %}
+                <img src="{% static 'images/default-avatar.jpg' %}" alt="Avatar">
+            {% endif %}
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.full_name|default:user.username }}</h1>
+            <p class="username">@{{ user.username }}</p>
+            <p class="email">{{ user.email }}</p>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-section">
+            <h3>Account Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Full Name:</label>
+                    <span>{{ user.full_name|default:'Not set' }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Phone:</label>
+                    <span>{{ user.phone|default:'Not set' }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Member Since:</label>
+                    <span>{{ user.date_joined|date:"F j, Y" }}</span>
+                </div>
+            </div>
+            <a href="{% url 'cinema_app:edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+        </div>
+
+        <div class="profile-section">
+            <h3>Subscription Status</h3>
+            <div class="subscription-info">
+                {% if user.subscription_type != 'none' and user.has_active_subscription %}
+                    <div class="subscription-active">
+                        <i class="fas fa-crown"></i>
+                        <span class="sub-type">{{ user.get_subscription_display_name }}</span>
+                        <span class="sub-expires">Expires: {{ user.subscription_expires|date:"F j, Y" }}</span>
+                    </div>
+                {% else %}
+                    <div class="subscription-inactive">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>No active subscription</span>
+                    </div>
+                {% endif %}
+            </div>
+            <a href="{% url 'cinema_app:subscription' %}" class="btn btn-secondary">Manage Subscription</a>
+        </div>
+
+        <div class="profile-section">
+            <h3>Recent Activity</h3>
+            {% if watch_history %}
+                <div class="activity-list">
+                    {% for history in watch_history %}
+                    <div class="activity-item">
+                        <div class="activity-thumbnail">
+                            {% if history.movie.poster %}
+                                <img src="{{ history.movie.poster.url }}" alt="{{ history.movie.title }}">
+                            {% else %}
+                                <img src="{% static 'images/placeholder.jpg' %}" alt="{{ history.movie.title }}">
+                            {% endif %}
+                        </div>
+                        <div class="activity-details">
+                            <h4>{{ history.movie.title }}</h4>
+                            <p class="activity-meta">
+                                <span class="activity-time">{{ history.watched_at|date:"F j, Y" }}</span>
+                                {% if history.completed %}
+                                    <span class="activity-status completed">Completed</span>
+                                {% else %}
+                                    <span class="activity-status in-progress">In Progress</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="activity-actions">
+                            <a href="{% url 'cinema_app:watch_movie' history.movie.id %}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i> Resume
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-activity">
+                    <i class="fas fa-film"></i>
+                    <p>You haven't watched any movies yet.</p>
+                    <a href="{% url 'cinema_app:movie_list' %}" class="btn btn-primary">Browse Movies</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="profile-section">
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+                <a href="{% url 'cinema_app:watchlist' %}" class="btn btn-outline">
+                    <i class="fas fa-heart"></i>
+                    My Watchlist
+                    <span class="badge">{{ watchlist_count }}</span>
+                </a>
+                <a href="{% url 'cinema_app:contact_admin' %}" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    Contact Admin
+                </a>
+                <a href="{% url 'auth:password_change' %}" class="btn btn-outline">
+                    <i class="fas fa-lock"></i>
+                    Change Password
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

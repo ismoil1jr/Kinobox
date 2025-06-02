@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Movies - Cinema World{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Movies</h1>
+    </div>
+</div>
+
+<section class="movies-section">
+    <div class="container">
+        <div class="filter-container">
+            <div class="genre-filter">
+                <h3>Filter by Genre</h3>
+                <div class="genre-buttons">
+                    <a href="{% url 'cinema_app:movie_list' %}" class="genre-btn {% if not selected_genre %}active{% endif %}">All</a>
+                    {% for genre in genres %}
+                        <a href="{% url 'cinema_app:movie_list' %}?genre={{ genre.name }}" class="genre-btn {% if selected_genre == genre.name %}active{% endif %}">{{ genre.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if movies %}
+            <div class="movies-grid">
+                {% for movie in movies %}
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        {% if movie.poster %}
+                            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                        {% else %}
+                            <img src="{% static 'images/placeholder.jpg' %}" alt="{{ movie.title }}">
+                        {% endif %}
+                        <div class="movie-overlay">
+                            <div class="movie-info">
+                                <h3>{{ movie.title }}</h3>
+                                <p class="movie-rating">
+                                    <i class="fas fa-star"></i>
+                                    {{ movie.rating }}
+                                </p>
+                                <p class="movie-year">{{ movie.year }}</p>
+                                <p class="movie-genre">{{ movie.get_genres_display }}</p>
+                                <div class="movie-actions">
+                                    <a href="{% url 'cinema_app:movie_detail' movie.pk %}" class="btn btn-sm">Details</a>
+                                    {% if user.is_authenticated %}
+                                        <a href="{% url 'cinema_app:watch_movie' movie.pk %}" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-play"></i> Watch
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if is_paginated %}
+            <div class="pagination">
+                <span class="step-links">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page=1">&laquo; first</a>
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page={{ page_obj.previous_page_number }}">previous</a>
+                    {% endif %}
+            
+                    <span class="current">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+            
+                    {% if page_obj.has_next %}
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page={{ page_obj.next_page_number }}">next</a>
+                        <a href="?{% if selected_genre %}genre={{ selected_genre }}&{% endif %}page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+            </div>
+            {% endif %}
+        {% else %}
+            <div class="no-results">
+                <div class="no-results-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h2>No movies found</h2>
+                <p>We couldn't find any movies{% if selected_genre %} in the {{ selected_genre }} genre{% endif %}</p>
+                <div class="no-results-actions">
+                    <a href="{% url 'cinema_app:movie_list' %}" class="btn btn-primary">View All Movies</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
