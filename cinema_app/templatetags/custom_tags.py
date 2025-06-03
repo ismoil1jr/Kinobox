@@ -7,7 +7,7 @@ from django.conf import settings
 def get_url_tag(request, lang):
     if lang:
         active_language = get_language()
-        return request.path.replace(active_language,lang,1)
+        return request.path.replace(active_language,lang,3)
     return request.path
 
 @register.simple_tag

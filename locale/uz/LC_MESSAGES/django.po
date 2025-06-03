@@ -20,196 +20,196 @@ msgstr ""
 
 #: .\templates\base.html:10 .\templates\base.html:22 .\templates\base.html:78
 msgid "Cinema World"
-msgstr ""
+msgstr "Johon kino"
 
 #: .\templates\base.html:26 .\templates\base.html:90
 msgid "Home"
-msgstr ""
+msgstr "Bosh sahifa"
 
 #: .\templates\base.html:27 .\templates\base.html:91 .\templates\index.html:58
 msgid "Movies"
-msgstr ""
+msgstr "Filmlar"
 
 #: .\templates\base.html:28 .\templates\base.html:92 .\templates\index.html:59
 #: .\templates\index.html:76
 msgid "TV Series"
-msgstr ""
+msgstr "TV Seraillar"
 
 #: .\templates\base.html:30
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #: .\templates\base.html:31
 msgid "Watchlist"
-msgstr ""
+msgstr "Tamosha tarixi"
 
 #: .\templates\base.html:32 .\templates\base.html:93
 msgid "Subscription"
-msgstr ""
+msgstr "Obuna"
 
 #: .\templates\base.html:34
 msgid "Admin"
-msgstr ""
+msgstr "Admin"
 
 #: .\templates\base.html:36
 msgid "Logout"
-msgstr ""
+msgstr "Chiqish"
 
 #: .\templates\base.html:38
 msgid "Login"
-msgstr ""
+msgstr "Login"
 
 #: .\templates\base.html:39
 msgid "Register"
-msgstr ""
+msgstr "Register"
 
 #: .\templates\base.html:79
 msgid "Your ultimate destination for movies and TV series"
-msgstr ""
+msgstr "Filmlar va seriallar uchun asosiy manzilingiz"
 
 #: .\templates\base.html:88
 msgid "Quick Links"
-msgstr ""
+msgstr "Tez havolalar"
 
 #: .\templates\base.html:97
 msgid "Support"
-msgstr ""
+msgstr "Qo'llab-quvvatlash"
 
 #: .\templates\base.html:99
 msgid "Contact Us"
-msgstr ""
+msgstr "Biz bilan bog'lanish "
 
 #: .\templates\base.html:100
 msgid "Help Center"
-msgstr ""
+msgstr "Yordam Markazi"
 
 #: .\templates\base.html:101
 msgid "Terms of Service"
-msgstr ""
+msgstr "Xizmat shartlari"
 
 #: .\templates\base.html:102
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Maxfiylik siyosati"
 
 #: .\templates\base.html:107
 msgid "2024 Cinema World. All rights reserved."
-msgstr ""
+msgstr "2024 Kino olami. Barcha huquqlar himoyalangan."
 
 #: .\templates\index.html:3
 msgid "Cinema World - Home"
-msgstr ""
+msgstr "Kino olami - Uy"
 
 #: .\templates\index.html:8
 msgid "Welcome to Cinema World"
-msgstr ""
+msgstr "Kino olamiga xush kelibsiz"
 
 #: .\templates\index.html:9
 msgid "Discover thousands of movies and TV series"
-msgstr ""
+msgstr "Minglab filmlar va seriallarni kashf eting"
 
 #: .\templates\index.html:12
 msgid "Get Started"
-msgstr ""
+msgstr "Boshlash"
 
 #: .\templates\index.html:13
 msgid "Sign In"
-msgstr ""
+msgstr "Tizimga kirish"
 
 #: .\templates\index.html:22
 msgid "Featured Movies & Series"
-msgstr ""
+msgstr "Tanlangan filmlar va seriallar"
 
 #: .\templates\index.html:37 .\templates\index.html:79
 msgid "Details"
-msgstr ""
+msgstr "Tafsilotlar"
 
 #: .\templates\index.html:40 .\templates\index.html:82
 msgid "Watch"
-msgstr ""
+msgstr "Tomosha qiling"
 
 #: .\templates\index.html:55
 msgid "All Movies & Series"
-msgstr ""
+msgstr "Barcha filmlar & seriallar"
 
 #: .\templates\index.html:57
 msgid "All"
-msgstr ""
+msgstr "Hammasi"
 
 #: .\templates\user\contact_admin.html:3
 msgid "Contact Admin - Cinema World"
-msgstr ""
+msgstr "Admin bilan bog'lanish - Kino Olami"
 
 #: .\templates\user\contact_admin.html:8
 msgid "Contact Admin"
-msgstr ""
+msgstr "Admin bilan bog'laning"
 
 #: .\templates\user\contact_admin.html:9
 msgid "Send a message to our admin team for subscription requests or support"
-msgstr ""
+msgstr "Obuna soʻrovlari yoki qoʻllab-quvvatlash uchun administrator jamoamizga xabar yuboring"
 
 #: .\templates\user\contact_admin.html:14
 msgid "Subject"
-msgstr ""
+msgstr "Mavzu"
 
 #: .\templates\user\contact_admin.html:16
 msgid "Select a subject"
-msgstr ""
+msgstr "Mavzuni tanlang"
 
 #: .\templates\user\contact_admin.html:17
 msgid "Subscription Request"
-msgstr ""
+msgstr "Obuna so'rovi"
 
 #: .\templates\user\contact_admin.html:18
 msgid "Technical Support"
-msgstr ""
+msgstr "Texnik yordam"
 
 #: .\templates\user\contact_admin.html:19
 msgid "Billing Inquiry"
-msgstr ""
+msgstr "Hisob-kitob so'rovi"
 
 #: .\templates\user\contact_admin.html:20
 msgid "Content Request"
-msgstr ""
+msgstr "Kontent so'rovi"
 
 #: .\templates\user\contact_admin.html:21
 msgid "Other"
-msgstr ""
+msgstr "Boshqa"
 
 #: .\templates\user\contact_admin.html:26
 msgid "Message"
-msgstr ""
+msgstr "Xabar"
 
 #: .\templates\user\contact_admin.html:31
 msgid "Send Message"
-msgstr ""
+msgstr "Xabarni Yuborish"
 
 #: .\templates\user\contact_admin.html:32 .\templates\user\edit_profile.html:25
 msgid "Cancel"
-msgstr ""
+msgstr "bekor qilish"
 
 #: .\templates\user\edit_profile.html:3
 msgid "Edit Profile - Cinema World"
-msgstr ""
+msgstr "Profilni tahrirlash - Kino Olami "
 
 #: .\templates\user\edit_profile.html:8
 msgid "Edit Profile"
-msgstr ""
+msgstr "Profilni tahrirlash"
 
 #: .\templates\user\edit_profile.html:9
 msgid "Update your account information"
-msgstr ""
+msgstr "Hisob ma'lumotlarini yangilang"
 
 #: .\templates\user\edit_profile.html:14
 msgid "Full Name"
-msgstr ""
+msgstr "To'liq ism"
 
 #: .\templates\user\edit_profile.html:19
 msgid "Phone Number"
-msgstr ""
+msgstr "Telefon raqami"
 
 #: .\templates\user\edit_profile.html:24
 msgid "Update Profile"
-msgstr ""
+msgstr "Profilni yangilash"
 
 #: .\venv3\Lib\site-packages\django\contrib\messages\apps.py:16
 msgid "Messages"

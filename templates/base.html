@@ -38,12 +38,11 @@
                     <a href="{% url 'auth:login' %}" class="nav-link">{% trans 'Login' %}</a>
                     <a href="{% url 'auth:register' %}" class="nav-link">{% trans 'Register' %}</a>
                 {% endif %}
-                <div class="language-menu">
-                    {% for language, title in languages %}
-                        {% get_url_tag request=request lang=language as url %}
-                        <a href="{{ url }}"><i class="selected"></i> {{ title }}</a>
-                    {% endfor %}
-                </div>
+                
+                {% for language, title in languages %}
+                    {% get_url_tag request=request lang=language as url %}
+                    <a href="{{ url }}"><i class="selected"></i> {{ title }}</a>
+                {% endfor %}
             </div>
             <div class="nav-search">
                 <form method="GET" action="{% url 'cinema_app:search' %}" class="search-form">

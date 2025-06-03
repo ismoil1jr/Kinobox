@@ -22,196 +22,196 @@ msgstr ""
 
 #: .\templates\base.html:10 .\templates\base.html:22 .\templates\base.html:78
 msgid "Cinema World"
-msgstr ""
+msgstr "Мир Кино"
 
 #: .\templates\base.html:26 .\templates\base.html:90
 msgid "Home"
-msgstr ""
+msgstr "Дом"
 
 #: .\templates\base.html:27 .\templates\base.html:91 .\templates\index.html:58
 msgid "Movies"
-msgstr ""
+msgstr "Фильмы"
 
 #: .\templates\base.html:28 .\templates\base.html:92 .\templates\index.html:59
 #: .\templates\index.html:76
 msgid "TV Series"
-msgstr ""
+msgstr "Сериал"
 
 #: .\templates\base.html:30
 msgid "Profile"
-msgstr ""
+msgstr "Профиль"
 
 #: .\templates\base.html:31
 msgid "Watchlist"
-msgstr ""
+msgstr "Список наблюдения"
 
 #: .\templates\base.html:32 .\templates\base.html:93
 msgid "Subscription"
-msgstr ""
+msgstr "Подписка"
 
 #: .\templates\base.html:34
 msgid "Admin"
-msgstr ""
+msgstr "Админ"
 
 #: .\templates\base.html:36
 msgid "Logout"
-msgstr ""
+msgstr "Выйти"
 
 #: .\templates\base.html:38
 msgid "Login"
-msgstr ""
+msgstr "Авторизоваться"
 
 #: .\templates\base.html:39
 msgid "Register"
-msgstr ""
+msgstr "Зарегистрироваться"
 
 #: .\templates\base.html:79
 msgid "Your ultimate destination for movies and TV series"
-msgstr ""
+msgstr "Ваш конечный пункт назначения для просмотра фильмов и сериалов"
 
 #: .\templates\base.html:88
 msgid "Quick Links"
-msgstr ""
+msgstr "Быстрые ссылки"
 
 #: .\templates\base.html:97
 msgid "Support"
-msgstr ""
+msgstr "Поддерживать"
 
 #: .\templates\base.html:99
 msgid "Contact Us"
-msgstr ""
+msgstr "Связаться с нами"
 
 #: .\templates\base.html:100
 msgid "Help Center"
-msgstr ""
+msgstr "Центр помощи"
 
 #: .\templates\base.html:101
 msgid "Terms of Service"
-msgstr ""
+msgstr "Условия обслуживания"
 
 #: .\templates\base.html:102
 msgid "Privacy Policy"
-msgstr ""
+msgstr "политика конфиденциальности"
 
 #: .\templates\base.html:107
 msgid "2024 Cinema World. All rights reserved."
-msgstr ""
+msgstr "Киномир 2024. Все права защищены."
 
 #: .\templates\index.html:3
 msgid "Cinema World - Home"
-msgstr ""
+msgstr "Кино Мир - Главная"
 
 #: .\templates\index.html:8
 msgid "Welcome to Cinema World"
-msgstr ""
+msgstr "Добро пожаловать в мир кино"
 
 #: .\templates\index.html:9
 msgid "Discover thousands of movies and TV series"
-msgstr ""
+msgstr "Откройте для себя тысячи фильмов и сериалов"
 
 #: .\templates\index.html:12
 msgid "Get Started"
-msgstr ""
+msgstr "Начать"
 
 #: .\templates\index.html:13
 msgid "Sign In"
-msgstr ""
+msgstr "Войти"
 
 #: .\templates\index.html:22
 msgid "Featured Movies & Series"
-msgstr ""
+msgstr "Популярные фильмы и сериалы"
 
 #: .\templates\index.html:37 .\templates\index.html:79
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 #: .\templates\index.html:40 .\templates\index.html:82
 msgid "Watch"
-msgstr ""
+msgstr "Смотреть"
 
 #: .\templates\index.html:55
 msgid "All Movies & Series"
-msgstr ""
+msgstr "Все фильмы & сериалы"
 
 #: .\templates\index.html:57
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 #: .\templates\user\contact_admin.html:3
 msgid "Contact Admin - Cinema World"
-msgstr ""
+msgstr "Связаться с администратором - Cinema World"
 
 #: .\templates\user\contact_admin.html:8
 msgid "Contact Admin"
-msgstr ""
+msgstr "Связаться с администратором"
 
 #: .\templates\user\contact_admin.html:9
 msgid "Send a message to our admin team for subscription requests or support"
-msgstr ""
+msgstr "Отправьте сообщение нашей команде администраторов для запросов на подписку или поддержки"
 
 #: .\templates\user\contact_admin.html:14
 msgid "Subject"
-msgstr ""
+msgstr "Предмет"
 
 #: .\templates\user\contact_admin.html:16
 msgid "Select a subject"
-msgstr ""
+msgstr "Выберите тему"
 
 #: .\templates\user\contact_admin.html:17
 msgid "Subscription Request"
-msgstr ""
+msgstr "Запрос на подписку"
 
 #: .\templates\user\contact_admin.html:18
 msgid "Technical Support"
-msgstr ""
+msgstr "Техническая поддержка"
 
 #: .\templates\user\contact_admin.html:19
 msgid "Billing Inquiry"
-msgstr ""
+msgstr "Billing Inquiry"
 
 #: .\templates\user\contact_admin.html:20
 msgid "Content Request"
-msgstr ""
+msgstr "Запрос контента"
 
 #: .\templates\user\contact_admin.html:21
 msgid "Other"
-msgstr ""
+msgstr "Другой"
 
 #: .\templates\user\contact_admin.html:26
 msgid "Message"
-msgstr ""
+msgstr "Сообщение"
 
 #: .\templates\user\contact_admin.html:31
 msgid "Send Message"
-msgstr ""
+msgstr "Отправить сообщение"
 
 #: .\templates\user\contact_admin.html:32 .\templates\user\edit_profile.html:25
 msgid "Cancel"
-msgstr ""
+msgstr "Отмена"
 
 #: .\templates\user\edit_profile.html:3
 msgid "Edit Profile - Cinema World"
-msgstr ""
+msgstr "Редактировать профиль - Cinema World"
 
 #: .\templates\user\edit_profile.html:8
 msgid "Edit Profile"
-msgstr ""
+msgstr "Редактировать профиль"
 
 #: .\templates\user\edit_profile.html:9
 msgid "Update your account information"
-msgstr ""
+msgstr "Обновите данные своей учетной записи"
 
 #: .\templates\user\edit_profile.html:14
 msgid "Full Name"
-msgstr ""
+msgstr "Полное имя"
 
 #: .\templates\user\edit_profile.html:19
 msgid "Phone Number"
-msgstr ""
+msgstr "Номер телефона"
 
 #: .\templates\user\edit_profile.html:24
 msgid "Update Profile"
-msgstr ""
+msgstr "Обновить профиль"
 
 #: .\venv3\Lib\site-packages\django\contrib\messages\apps.py:16
 msgid "Messages"
