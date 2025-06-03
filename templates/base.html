@@ -23,9 +23,11 @@
                 </a>
             </div>
             <div class="nav-menu">
-                <a href="{% url 'cinema_app:home' %}" class="nav-link">{% trans 'Home' %}</a>
-                <a href="{% url 'cinema_app:movie_list' %}" class="nav-link">{% trans 'Movies' %}</a>
-                <a href="{% url 'cinema_app:series_list' %}" class="nav-link">{% trans 'TV Series' %}</a>
+                <div class="loader">
+                    <a  href="{% url 'cinema_app:home' %}" class="nav-link">{% trans 'Home' %}</a>
+                    <a href="{% url 'cinema_app:movie_list' %}" class="nav-link">{% trans 'Movies' %}</a>
+                    <a href="{% url 'cinema_app:series_list' %}" class="nav-link">{% trans 'TV Series' %}</a>
+                </div>
                 {% if user.is_authenticated %}
                     <a href="{% url 'cinema_app:profile' %}" class="nav-link">{% trans 'Profile' %}</a>
                     <a href="{% url 'cinema_app:watchlist' %}" class="nav-link">{% trans 'Watchlist' %}</a>
@@ -111,3 +113,9 @@
     <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
+
+
+
+
+
+
