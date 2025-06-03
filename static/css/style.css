@@ -1581,3 +1581,18 @@ body {
 }
 
 
+
+.language-menu {
+  display: flex;
+  gap: 10px;
+}
+
+.language-menu a {
+  text-decoration: none;
+  color: inherit;
+  padding: 5px;
+}
+
+.language-menu a:hover {
+  text-decoration: underline;
+}

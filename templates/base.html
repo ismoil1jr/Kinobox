@@ -51,10 +51,20 @@
             </div>
 
             <div class="language-menu">
-                {% for language, title in languages %}
-                    {% get_url_tag request=request lang=language as url %}
-                    <a href="{{ url }}"><i class="selected"></i> {{ title }}</a>
-                {% endfor %}
+                <form action="{% url 'set_language' %}" method="post" id="language-form">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.path }}">
+                    <select name="language" onchange="this.form.submit()">
+                        {% get_current_language as LANGUAGE_CODE %}
+                        {% get_available_languages as LANGUAGES %}
+                        {% for language in LANGUAGES %}
+                            <option value="{{ language.0 }}" 
+                                {% if language.0 == LANGUAGE_CODE %}selected{% endif %}>
+                                {{ language.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
             </div>
         </div>
     </nav>
