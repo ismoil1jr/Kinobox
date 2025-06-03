@@ -144,10 +144,10 @@ class GenreAdmin(admin.ModelAdmin):
 @admin.register(Movie)
 class MovieAdmin(admin.ModelAdmin):
     list_display = [
-        'title', 'content_type', 'year', 'rating', 
-        'duration', 'featured', 'created_at'
+        'title', 'content_type', 'video_source', 'year', 'rating', 
+        'duration', 'featured', 'has_video', 'created_at'
     ]
-    list_filter = ['content_type', 'featured', 'year', 'genres']
+    list_filter = ['content_type', 'video_source', 'featured', 'year', 'genres']
     search_fields = ['title', 'description']
     filter_horizontal = ['genres']
     list_editable = ['featured', 'rating']
@@ -158,7 +158,11 @@ class MovieAdmin(admin.ModelAdmin):
             'fields': ('title', 'description', 'content_type', 'year')
         }),
         ('Media', {
-            'fields': ('poster', 'trailer_url', 'movie_file')
+            'fields': ('poster', 'trailer_url')
+        }),
+        ('Video Source', {
+            'fields': ('video_source', 'movie_file', 'video_url'),
+            'description': 'Choose video source type and provide either a file or URL'
         }),
         ('Details', {
             'fields': ('genres', 'rating', 'duration', 'featured')
@@ -166,6 +170,14 @@ class MovieAdmin(admin.ModelAdmin):
     )
     
     actions = ['mark_as_featured', 'unmark_as_featured']
+    
+    def has_video(self, obj):
+        """Show if movie has a valid video source"""
+        if obj.has_video_source():
+            return format_html('<span style="color: green;">✓ Yes</span>')
+        else:
+            return format_html('<span style="color: red;">✗ No</span>')
+    has_video.short_description = 'Has Video'
     
     def mark_as_featured(self, request, queryset):
         count = queryset.update(featured=True)

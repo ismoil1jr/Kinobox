@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.utils import timezone
 from datetime import timedelta
+import re
 
 class User(AbstractUser):
     """Extended User model with additional fields for cinema platform"""
@@ -54,6 +55,12 @@ class Movie(models.Model):
         ('series', 'TV Series'),
     ]
     
+    VIDEO_SOURCE_CHOICES = [
+        ('file', 'Local File'),
+        ('youtube', 'YouTube URL'),
+        ('external', 'External URL'),
+    ]
+    
     title = models.CharField(max_length=200)
     description = models.TextField()
     genres = models.ManyToManyField(Genre, related_name='movies')
@@ -61,8 +68,13 @@ class Movie(models.Model):
     rating = models.DecimalField(max_digits=3, decimal_places=1, default=0.0)
     duration = models.IntegerField(help_text="Duration in minutes")
     poster = models.ImageField(upload_to='posters/', blank=True)
-    trailer_url = models.URLField(blank=True, help_text="YouTube or video URL")
-    movie_file = models.FileField(upload_to='movies/', blank=True, help_text="Video file")
+    
+    # Video source options
+    video_source = models.CharField(max_length=10, choices=VIDEO_SOURCE_CHOICES, default='file', help_text="Choose video source type")
+    movie_file = models.FileField(upload_to='movies/', blank=True, help_text="Upload video file (for local files)")
+    video_url = models.URLField(blank=True, help_text="YouTube or external video URL")
+    trailer_url = models.URLField(blank=True, help_text="Trailer URL (separate from main video)")
+    
     content_type = models.CharField(max_length=10, choices=CONTENT_TYPE_CHOICES, default='movie')
     featured = models.BooleanField(default=False, help_text="Show on homepage")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -74,6 +86,35 @@ class Movie(models.Model):
     def get_genres_display(self):
         """Get comma-separated list of genres"""
         return ", ".join([genre.name for genre in self.genres.all()])
+    
+    def get_video_embed_url(self):
+        """Convert YouTube URL to embeddable format"""
+        if self.video_source == 'youtube' and self.video_url:
+            # Extract video ID from various YouTube URL formats
+            youtube_regex = r'(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})'
+            match = re.search(youtube_regex, self.video_url)
+            if match:
+                video_id = match.group(1)
+                return f"https://www.youtube.com/embed/{video_id}"
+        return self.video_url
+    
+    def get_trailer_embed_url(self):
+        """Convert trailer YouTube URL to embeddable format"""
+        if self.trailer_url:
+            youtube_regex = r'(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})'
+            match = re.search(youtube_regex, self.trailer_url)
+            if match:
+                video_id = match.group(1)
+                return f"https://www.youtube.com/embed/{video_id}"
+        return self.trailer_url
+    
+    def has_video_source(self):
+        """Check if movie has a valid video source"""
+        if self.video_source == 'file':
+            return bool(self.movie_file)
+        elif self.video_source in ['youtube', 'external']:
+            return bool(self.video_url)
+        return False
     
     class Meta:
         ordering = ['-created_at']

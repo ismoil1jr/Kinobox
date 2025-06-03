@@ -6,12 +6,32 @@
 {% block content %}
 <div class="watch-container">
     <div class="video-player">
-        {% if movie.movie_file %}
-            <video controls width="100%" height="600" poster="{% if movie.poster %}{{ movie.poster.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}">
-                <source src="{{ movie.movie_file.url }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+        {% if movie.has_video_source %}
+            {% if movie.video_source == 'file' and movie.movie_file %}
+                <!-- Local video file -->
+                <video controls width="100%" height="600" poster="{% if movie.poster %}{{ movie.poster.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}">
+                    <source src="{{ movie.movie_file.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            {% elif movie.video_source == 'youtube' and movie.video_url %}
+                <!-- YouTube embedded video -->
+                <iframe 
+                    width="100%" 
+                    height="600" 
+                    src="{{ movie.get_video_embed_url }}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            {% elif movie.video_source == 'external' and movie.video_url %}
+                <!-- External video URL -->
+                <video controls width="100%" height="600" poster="{% if movie.poster %}{{ movie.poster.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}">
+                    <source src="{{ movie.video_url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            {% endif %}
         {% else %}
+            <!-- No video source available -->
             <div class="video-placeholder">
                 <div class="placeholder-content">
                     <i class="fas fa-film"></i>
@@ -34,6 +54,15 @@
             {% if movie.content_type == 'series' %}
                 <span class="series-badge">TV Series</span>
             {% endif %}
+            <span class="video-source-badge">
+                {% if movie.video_source == 'youtube' %}
+                    <i class="fab fa-youtube"></i> YouTube
+                {% elif movie.video_source == 'file' %}
+                    <i class="fas fa-file-video"></i> Local File
+                {% elif movie.video_source == 'external' %}
+                    <i class="fas fa-external-link-alt"></i> External
+                {% endif %}
+            </span>
         </div>
         <p class="movie-description">{{ movie.description }}</p>
         

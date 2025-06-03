@@ -38,9 +38,15 @@
                 <p class="movie-description">{{ movie.description }}</p>
                 <div class="movie-actions-large">
                     {% if user.is_authenticated %}
-                        <a href="{% url 'cinema_app:watch_movie' movie.pk %}" class="btn btn-primary btn-large">
-                            <i class="fas fa-play"></i> Watch Now
-                        </a>
+                        {% if movie.has_video_source %}
+                            <a href="{% url 'cinema_app:watch_movie' movie.pk %}" class="btn btn-primary btn-large">
+                                <i class="fas fa-play"></i> Watch Now
+                            </a>
+                        {% else %}
+                            <button class="btn btn-secondary btn-large" disabled>
+                                <i class="fas fa-clock"></i> Coming Soon
+                            </button>
+                        {% endif %}
                         
                         {% if in_watchlist %}
                             <form method="POST" action="{% url 'cinema_app:remove_from_watchlist' movie.id %}" class="inline-form">
@@ -72,7 +78,7 @@
         <div class="container">
             <h2 class="section-title">Trailer</h2>
             <div class="trailer-container">
-                <iframe width="100%" height="500" src="{{ movie.trailer_url }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe width="100%" height="500" src="{{ movie.get_trailer_embed_url }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </section>
@@ -104,7 +110,7 @@
                                 {% endif %}
                                 <div class="movie-actions">
                                     <a href="{% url 'cinema_app:movie_detail' related.pk %}" class="btn btn-sm">Details</a>
-                                    {% if user.is_authenticated %}
+                                    {% if user.is_authenticated and related.has_video_source %}
                                         <a href="{% url 'cinema_app:watch_movie' related.pk %}" class="btn btn-sm btn-primary">
                                             <i class="fas fa-play"></i> Watch
                                         </a>
