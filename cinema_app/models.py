@@ -3,6 +3,8 @@ from django.db import models
 from django.utils import timezone
 from datetime import timedelta
 import re
+from parler.models import TranslatableModel,TranslatedFields
+
 
 class User(AbstractUser):
     """Extended User model with additional fields for cinema platform"""
@@ -47,25 +49,27 @@ class Genre(models.Model):
     class Meta:
         ordering = ['name']
 
-class Movie(models.Model):
+class Movie(TranslatableModel):
     """Movie and TV Series model"""
-    
+    translations = TranslatedFields(
+        title = models.CharField(max_length=200),
+        description = models.TextField(),
+    )
+
     CONTENT_TYPE_CHOICES = [
-        ('movie', 'Movie'),
-        ('series', 'TV Series'),
-    ]
-    
+            ('movie', 'Movie'),
+            ('series', 'TV Series'),
+        ]
     VIDEO_SOURCE_CHOICES = [
         ('file', 'Local File'),
         ('youtube', 'YouTube URL'),
         ('external', 'External URL'),
     ]
-    
-    title = models.CharField(max_length=200)
-    description = models.TextField()
+
     genres = models.ManyToManyField(Genre, related_name='movies')
     year = models.IntegerField()
     rating = models.DecimalField(max_digits=3, decimal_places=1, default=0.0)
+    
     duration = models.IntegerField(help_text="Duration in minutes")
     poster = models.ImageField(upload_to='posters/', blank=True)
     
@@ -73,7 +77,7 @@ class Movie(models.Model):
     video_source = models.CharField(max_length=10, choices=VIDEO_SOURCE_CHOICES, default='file', help_text="Choose video source type")
     movie_file = models.FileField(upload_to='movies/', blank=True, help_text="Upload video file (for local files)")
     video_url = models.URLField(blank=True, help_text="YouTube or external video URL")
-    trailer_url = models.URLField(blank=True, help_text="Trailer URL (separate from main video)")
+    trailer_url = models.FileField(blank=True, help_text="Trailer URL (separate from main video)")
     
     content_type = models.CharField(max_length=10, choices=CONTENT_TYPE_CHOICES, default='movie')
     featured = models.BooleanField(default=False, help_text="Show on homepage")
@@ -81,7 +85,8 @@ class Movie(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     
     def __str__(self):
-        return f"{self.title} ({self.year})"
+        return f"{self.safe_translation_getter('title', any_language=True)} ({self.year})"
+
     
     def get_genres_display(self):
         """Get comma-separated list of genres"""
@@ -143,7 +148,7 @@ class Watchlist(models.Model):
         ordering = ['-added_at']
     
     def __str__(self):
-        return f"{self.user.username} - {self.movie.title}"
+        return f"{self.user.username} - {self.movie.translations.title}"
 
 class WatchHistory(models.Model):
     """Track what users have watched"""
@@ -203,7 +208,7 @@ class SubscriptionPlan(models.Model):
     name = models.CharField(max_length=20, choices=PLAN_CHOICES, unique=True)
     display_name = models.CharField(max_length=50)
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    currency = models.CharField(max_length=10, default='сом')
+    currency = models.CharField(max_length=10, default='uzs')
     features = models.JSONField(default=list, help_text="List of features")
     max_devices = models.IntegerField(default=1)
     video_quality = models.CharField(max_length=20, default='HD')

@@ -102,12 +102,44 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/5.1/topics/i18n/
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'biznesssayt365@gmail.com'
+EMAIL_HOST_PASSWORD = 'ogmu faxl awxm hbxq'  # Not your real Gmail password!
 
-LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+
+
+LANGUAGE_CODE = 'en'
+
+LANGUAGES = (
+    ('ru','Ру'),
+    ('uz',"O'z"),
+    ('en','EN'),
+
+)
+
+LOCALE_PATHS = (
+    os.path.join(BASE_DIR,'locale'),
+)
+
+PARLER_LANGUAGES = {
+    None: (
+        {'code': 'en'},
+        {'code': 'ru'},
+        {'code': 'uz'},
+    ),
+    'default': {
+        'fallbacks': ['en'],
+        'hide_untranslated': False,
+    }
+}
+
+
+
+TIME_ZONE = 'Asia/Tashkent'
 
 USE_I18N = True
 

@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Cinema World - Home{% endblock %}
+{% block title %}{% trans 'Cinema World - Home' %}{% endblock %}
 
 {% block content %}
 <div class="hero-section">
     <div class="hero-content">
-        <h1 class="hero-title">Welcome to Cinema World</h1>
-        <p class="hero-subtitle">Discover thousands of movies and TV series</p>
+        <h1 class="hero-title">{% trans 'Welcome to Cinema World' %}</h1>
+        <p class="hero-subtitle">{% trans 'Discover thousands of movies and TV series' %}</p>
         {% if not session.user_id %}
             <div class="hero-buttons">
-                <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
-                <a href="{{ url_for('login') }}" class="btn btn-secondary">Sign In</a>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">{% trans 'Get Started' %}</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">{% trans 'Sign In' %}</a>
             </div>
         {% endif %}
     </div>
@@ -19,7 +19,7 @@
 
 <section class="featured-section">
     <div class="container">
-        <h2 class="section-title">Featured Movies & Series</h2>
+        <h2 class="section-title">{% trans 'Featured Movies & Series' %}</h2>
         <div class="movies-grid">
             {% for movie in featured_movies %}
             <div class="movie-card">
@@ -34,10 +34,10 @@
                             </p>
                             <p class="movie-year">{{ movie[4] }}</p>
                             <div class="movie-actions">
-                                <a href="{{ url_for('movie_detail', movie_id=movie[0]) }}" class="btn btn-sm">Details</a>
+                                <a href="{{ url_for('movie_detail', movie_id=movie[0]) }}" class="btn btn-sm">{% trans 'Details' %}</a>
                                 {% if session.user_id %}
                                     <a href="{{ url_for('watch_movie', movie_id=movie[0]) }}" class="btn btn-sm btn-primary">
-                                        <i class="fas fa-play"></i> Watch
+                                        <i class="fas fa-play"></i> {% trans 'Watch' %}
                                     </a>
                                 {% endif %}
                             </div>
@@ -52,11 +52,11 @@
 
 <section class="all-movies-section">
     <div class="container">
-        <h2 class="section-title">All Movies & Series</h2>
+        <h2 class="section-title">{% trans 'All Movies & Series' %}</h2>
         <div class="filter-tabs">
-            <button class="filter-btn active" onclick="filterMovies('all')">All</button>
-            <button class="filter-btn" onclick="filterMovies('movies')">Movies</button>
-            <button class="filter-btn" onclick="filterMovies('series')">TV Series</button>
+            <button class="filter-btn active" onclick="filterMovies('all')">{% trans 'All' %}</button>
+            <button class="filter-btn" onclick="filterMovies('movies')">{% trans 'Movies' %}</button>
+            <button class="filter-btn" onclick="filterMovies('series')">{% trans 'TV Series' %}</button>
         </div>
         <div class="movies-grid" id="all-movies">
             {% for movie in all_movies %}
@@ -73,13 +73,13 @@
                             </p>
                             <p class="movie-year">{{ movie[4] }}</p>
                             {% if movie[9] %}
-                                <span class="series-badge">TV Series</span>
+                                <span class="series-badge">{% trans 'TV Series' %}</span>
                             {% endif %}
                             <div class="movie-actions">
-                                <a href="{{ url_for('movie_detail', movie_id=movie[0]) }}" class="btn btn-sm">Details</a>
+                                <a href="{{ url_for('movie_detail', movie_id=movie[0]) }}" class="btn btn-sm">{% trans 'Details' %}</a>
                                 {% if session.user_id %}
                                     <a href="{{ url_for('watch_movie', movie_id=movie[0]) }}" class="btn btn-sm btn-primary">
-                                        <i class="fas fa-play"></i> Watch
+                                        <i class="fas fa-play"></i> {% trans 'Watch' %}
                                     </a>
                                 {% endif %}
                             </div>
