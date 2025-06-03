@@ -90,23 +90,36 @@ class Movie(models.Model):
     def get_video_embed_url(self):
         """Convert YouTube URL to embeddable format"""
         if self.video_source == 'youtube' and self.video_url:
-            # Extract video ID from various YouTube URL formats
-            youtube_regex = r'(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})'
-            match = re.search(youtube_regex, self.video_url)
-            if match:
-                video_id = match.group(1)
-                return f"https://www.youtube.com/embed/{video_id}"
+            return self.convert_youtube_url(self.video_url)
         return self.video_url
-    
+
     def get_trailer_embed_url(self):
         """Convert trailer YouTube URL to embeddable format"""
         if self.trailer_url:
-            youtube_regex = r'(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})'
-            match = re.search(youtube_regex, self.trailer_url)
+            return self.convert_youtube_url(self.trailer_url)
+        return self.trailer_url
+
+    def convert_youtube_url(self, url):
+        """Convert various YouTube URL formats to embeddable format"""
+        if not url:
+            return url
+        
+        # Different YouTube URL patterns
+        patterns = [
+            r'(?:youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})',  # youtube.com/watch?v=VIDEO_ID
+            r'(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})',    # youtube.com/embed/VIDEO_ID
+            r'(?:youtu\.be\/)([a-zA-Z0-9_-]{11})',              # youtu.be/VIDEO_ID
+            r'(?:youtube\.com\/v\/)([a-zA-Z0-9_-]{11})',        # youtube.com/v/VIDEO_ID
+        ]
+        
+        for pattern in patterns:
+            match = re.search(pattern, url)
             if match:
                 video_id = match.group(1)
-                return f"https://www.youtube.com/embed/{video_id}"
-        return self.trailer_url
+                return f"https://www.youtube.com/embed/{video_id}?rel=0&modestbranding=1"
+        
+        # If no pattern matches, return original URL
+        return url
     
     def has_video_source(self):
         """Check if movie has a valid video source"""
