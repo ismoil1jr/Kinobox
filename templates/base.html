@@ -23,11 +23,9 @@
                 </a>
             </div>
             <div class="nav-menu">
-                <div class="loader">
-                    <a  href="{% url 'cinema_app:home' %}" class="nav-link">{% trans 'Home' %}</a>
-                    <a href="{% url 'cinema_app:movie_list' %}" class="nav-link">{% trans 'Movies' %}</a>
-                    <a href="{% url 'cinema_app:series_list' %}" class="nav-link">{% trans 'TV Series' %}</a>
-                </div>
+                <a href="{% url 'cinema_app:home' %}" class="nav-link">{% trans 'Home' %}</a>
+                <a href="{% url 'cinema_app:movie_list' %}" class="nav-link">{% trans 'Movies' %}</a>
+                <a href="{% url 'cinema_app:series_list' %}" class="nav-link">{% trans 'TV Series' %}</a>
                 {% if user.is_authenticated %}
                     <a href="{% url 'cinema_app:profile' %}" class="nav-link">{% trans 'Profile' %}</a>
                     <a href="{% url 'cinema_app:watchlist' %}" class="nav-link">{% trans 'Watchlist' %}</a>
@@ -40,6 +38,12 @@
                     <a href="{% url 'auth:login' %}" class="nav-link">{% trans 'Login' %}</a>
                     <a href="{% url 'auth:register' %}" class="nav-link">{% trans 'Register' %}</a>
                 {% endif %}
+                <div class="language-menu">
+                    {% for language, title in languages %}
+                        {% get_url_tag request=request lang=language as url %}
+                        <a href="{{ url }}"><i class="selected"></i> {{ title }}</a>
+                    {% endfor %}
+                </div>
             </div>
             <div class="nav-search">
                 <form method="GET" action="{% url 'cinema_app:search' %}" class="search-form">
@@ -48,15 +52,6 @@
                         <i class="fas fa-search"></i>
                     </button>
                 </form>
-            </div>
-
-            <div class="language-menu">
-                <select name="language" onchange="this.form.submit()">
-                    {% for language, title in languages %}
-                            {% get_url_tag request=request lang=language as url %}
-                            <a href="{{ url }}"><i class="selected"></i> {{ title }}</a>
-                        {% endfor %}
-                </select>
             </div>
         </div>
     </nav>
@@ -115,9 +110,3 @@
     <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
-
-
-
-
-
-
